@@ -3,7 +3,7 @@
 // Company: 
 // Engineer: 
 // 
-// Create Date: 11/20/2026 03:09:30 PM
+// Create Date: 11/25/2026 09:11:57 AM
 // Design Name: 
 // Module Name: alu
 // Project Name: 
@@ -18,9 +18,15 @@
 // Additional Comments:
 // 
 //////////////////////////////////////////////////////////////////////////////////
+`default_nettype none
 
-
-module alu(input[31:0] a, b, input [3:0] ctrl, output reg zero, output reg[31:0] result);
+module alu(
+    input wire[31:0] a, b, 
+    input wire[3:0] ctrl, 
+    output reg zero, 
+    output reg carry_out, 
+    output reg[31:0] result
+);
 
     localparam ALU_ADD  = 4'b0000;
     localparam ALU_SUB  = 4'b0001;
@@ -35,13 +41,13 @@ module alu(input[31:0] a, b, input [3:0] ctrl, output reg zero, output reg[31:0]
 
     always @(*) begin
         result = 32'b0;
-        //carry_out = 1'b0;
+        carry_out = 1'b0;
 
         case(ctrl)
         ALU_ADD:
-            result = a + b;
+            {carry_out, result} = a + b;
         ALU_SUB:
-            result = a - b;
+            {carry_out, result} = a - b;
         ALU_AND:
             result = a & b;
         ALU_OR:
